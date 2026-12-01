@@ -1,0 +1,4 @@
+accounts.db
+bundle/*
+!bundle/PUT_BUNDLE_HERE.txt
+__pycache__/
