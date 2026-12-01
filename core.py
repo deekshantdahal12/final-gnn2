@@ -59,11 +59,15 @@ def ensure_bundle():
     if url:
         BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
         zpath = BUNDLE_DIR / "bundle.zip"
-        with st.spinner("Downloading the trained Final-GNN2 model bundle (first start only)..."):
-            urllib.request.urlretrieve(url, zpath)
-            with zipfile.ZipFile(zpath) as z:
-                z.extractall(BUNDLE_DIR)
-            zpath.unlink()
+        try:
+            with st.spinner("Downloading the trained Final-GNN2 model bundle (first start only)..."):
+                urllib.request.urlretrieve(url, zpath)
+                with zipfile.ZipFile(zpath) as z:
+                    z.extractall(BUNDLE_DIR)
+                zpath.unlink()
+        except Exception as e:
+            st.warning(f"Could not download the model bundle from BUNDLE_URL ({e}).")
+            return False
         return (BUNDLE_DIR / "meta.json").exists()
     return False
 
